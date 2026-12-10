@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Taiwo Fache · Engineering Expert & AI Evaluation Specialist</title>
+<meta name="description" content="Samuel Taiwo Fache: aeronautical engineer and AI evaluation specialist. Open-source aerodynamics, flight performance and orbital mechanics tools; aerospace benchmark tasks; coding-task validation.">
+<meta property="og:title" content="Samuel Taiwo Fache · Engineering Expert">
+<meta property="og:description" content="Aeronautical engineer and AI evaluation specialist. 5,000+ evaluation tasks, 98% QA acceptance.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111418'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' fill='%23F7F7F4' text-anchor='middle'%3ESF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F7F4;
+    --card:#FFFFFF;
+    --ink:#111418;
+    --muted:#5A616C;
+    --faint:#8A909A;
+    --line:#D8DBE0;
+    --grid:rgba(17,20,24,.035);
+    --accent:#1D4ED8;
+    --accent-soft:#E9EFFD;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:32px 32px;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* nav */
+  header.nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(247,247,244,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .mark{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--ink);letter-spacing:.04em}
+  .mark span{display:inline-block;background:var(--ink);color:var(--paper);padding:3px 7px;border-radius:4px;margin-right:10px}
+  nav.links{display:flex;gap:28px}
+  nav.links a{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.02em}
+  nav.links a:hover{color:var(--ink);text-decoration:none}
+
+  /* hero */
+  .hero{padding:72px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+  h1{font-size:clamp(38px,5.4vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;font-weight:700}
+  .lede{font-size:18.5px;color:var(--muted);max-width:560px;margin:0 0 30px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    font-family:var(--mono);font-size:13.5px;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 18px;border-radius:6px;border:1px solid var(--ink);
+    color:var(--ink);background:transparent;
+  }
+  .btn:hover{text-decoration:none;background:var(--ink);color:var(--paper)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+  .avail{margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+
+  /* drawing sheet */
+  .sheet{background:var(--card);border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+  .photo{margin:0;position:relative;border-bottom:1px solid var(--ink)}
+  .photo img{display:block;width:100%;height:400px;object-fit:cover;object-position:50% 18%}
+  .photo figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink);background:rgba(255,255,255,.88);padding:3px 7px;border-radius:3px}
+  .tblock{display:grid;grid-template-columns:1fr 1fr;font-family:var(--mono);font-size:11.5px}
+  .tblock div{padding:8px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tblock div:nth-child(2n){border-right:none}
+  .tblock div:nth-last-child(-n+2){border-bottom:none}
+  .tblock b{display:block;font-weight:400;color:var(--faint);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card);border-radius:6px;margin-bottom:24px}
+  .stat{padding:22px 24px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .n{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .stat .l{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* sections */
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .sec-head h2{margin:0;font-size:26px;letter-spacing:-.01em;font-weight:600;white-space:nowrap}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);transform:translateY(-6px)}
+
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 26px}
+  .card h3{margin:0 0 8px;font-size:18px;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;display:block}
+
+  /* work */
+  .work{display:grid;gap:16px}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 30px;display:grid;grid-template-columns:220px 1fr;gap:28px}
+  .case .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .case .meta .id{color:var(--accent);font-size:13px;display:block;margin-bottom:8px}
+  .case h3{margin:0 0 10px;font-size:20px;font-weight:600}
+  .case p{margin:0 0 14px;color:var(--muted)}
+  .case p:last-child{margin-bottom:0}
+  .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .step{padding:14px 16px;border-right:1px solid var(--line);position:relative;background:#FCFCFB}
+  .step:last-child{border-right:none}
+  .step .k{font-family:var(--mono);font-size:11px;color:var(--accent);display:block;margin-bottom:4px}
+  .step .t{font-size:14px;font-weight:600;line-height:1.35}
+  .step .d{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{font-family:var(--mono);font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:#FCFCFB}
+  .repo{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13.5px}
+  .repo:last-child{border-bottom:none}
+  .repo span{color:var(--muted);font-family:var(--sans);font-size:14px}
+
+  /* engineering projects */
+  .projects{display:grid;gap:16px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .proj-fig{display:flex;align-items:center;justify-content:center;background:#FFFFFF;border-right:1px solid var(--line);padding:18px}
+  .proj-fig img{display:block;width:100%;height:auto}
+  .proj-body{padding:26px 28px}
+  .proj .id,.note .id{font-family:var(--mono);font-size:12px;color:var(--accent);display:block;margin-bottom:8px;letter-spacing:.04em}
+  .proj h3,.note h3{margin:0 0 8px;font-size:20px;font-weight:600}
+  .proj p,.note p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+  .facts{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+  .facts li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .facts b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+  .links{display:flex;gap:20px;margin-top:14px;font-family:var(--mono);font-size:13px}
+  .note{background:var(--accent-soft);border:1px solid #C9D6F8;border-radius:6px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+  .note p{margin:0}
+  .note .btn{white-space:nowrap;background:var(--card)}
+
+  /* experience */
+  .xp{border-top:1px solid var(--line)}
+  .role{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .role .when{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:3px}
+  .role h3{margin:0;font-size:17.5px;font-weight:600}
+  .role .org{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin:2px 0 10px}
+  .role ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+  .role li{margin-bottom:4px}
+  .also{font-size:14.5px;color:var(--muted);padding-top:20px}
+  .also b{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:8px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .skills .card ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+  .tools{margin-top:16px}
+  .skills .wide{grid-column:1 / -1}
+  .skills .cols{columns:2;column-gap:40px}
+  .skills .cols li{break-inside:avoid}
+
+  /* edu */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .edu .card .sub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+  .certs{list-style:none;margin:0;padding:0}
+  .certs li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .certs li:last-child{border-bottom:none}
+  .certs small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  blockquote{
+    margin:0;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:6px;padding:26px 30px;font-size:19px;line-height:1.55
+  }
+  blockquote cite{display:block;margin-top:12px;font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+
+  /* contact */
+  .contact{background:var(--ink);color:var(--paper);border-radius:8px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+  .contact h2{margin:0 0 10px;font-size:30px;letter-spacing:-.01em}
+  .contact p{margin:0;color:#B9BEC7}
+  .contact .lines a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2A2F37;color:var(--paper);font-family:var(--mono);font-size:13.5px}
+  .contact .lines a:hover{color:#9DB5F5;text-decoration:none}
+  .contact .lines a span{color:#8A909A}
+
+  footer{padding:32px 0 48px;font-family:var(--mono);font-size:12px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;padding-top:48px}
+    .case{grid-template-columns:1fr;gap:12px}
+    .role{grid-template-columns:1fr;gap:6px}
+    .contact{grid-template-columns:1fr;padding:32px}
+    .proj{grid-template-columns:1fr}
+    .proj-fig{border-right:none;border-bottom:1px solid var(--line)}
+    .note{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:680px){
+    nav.links{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .grid4,.skills,.edu{grid-template-columns:1fr}
+    .skills .cols{columns:1}
+    .pipeline{grid-template-columns:1fr 1fr}
+    .step:nth-child(2){border-right:none}
+    .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .sec-head h2{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top"><span>SF</span>samuel.fache</a>
+    <nav class="links">
+      <a href="#projects">Projects</a>
+      <a href="#work">AI work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="kicker">Engineering Expert · AI Evaluation · Aeronautical Engineer</p>
+      <h1>Samuel Taiwo Fache</h1>
+      <p class="lede">
+        I hold a <strong>B.Eng. in Aeronautical and Astronautical Engineering</strong> and have spent nearly five years
+        making AI systems measurable: validating algorithmic solutions, writing expert engineering tasks for model
+        benchmarks, and reviewing model output against strict rubrics. I also build and validate open-source tools
+        for aerodynamics, flight performance and orbital mechanics.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:samuelfache55@gmail.com">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/samuel-fache-2b62401a0" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/policebaby6238" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="avail"><span class="dot"></span>Open to full-time and contract roles · Remote · Immediate start</div>
+    </div>
+
+    <div class="sheet" aria-label="Engineering drawing title block">
+      <figure class="photo">
+        <img src="assets/samuel-fache.jpg" alt="Portrait of Samuel Taiwo Fache" width="720" height="900">
+        <figcaption>FIG. 1 · S. T. FACHE</figcaption>
+      </figure>
+      <div class="tblock">
+        <div><b>Engineer</b>S. T. Fache</div>
+        <div><b>Discipline</b>Aero / Astro Eng.</div>
+        <div><b>Role</b>Engineering Expert</div>
+        <div><b>Location</b>Nigeria · UTC+1</div>
+        <div><b>Languages</b>English · Yoruba</div>
+        <div><b>Rev</b>2026.12</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="n">5,000+</div><div class="l">AI evaluation and data-quality tasks</div></div>
+    <div class="stat"><div class="n">98%</div><div class="l">QA acceptance rate</div></div>
+    <div class="stat"><div class="n">13</div><div class="l">remote engagements</div></div>
+    <div class="stat"><div class="n">2022</div><div class="l">working in AI since</div></div>
+  </div>
+
+  <!-- FOCUS -->
+  <section id="focus">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Focus areas</h2><span class="rule"></span></div>
+    <div class="grid4">
+      <div class="card">
+        <span class="tag">Aerospace</span>
+        <h3>Aerospace engineering</h3>
+        <p>Aircraft performance, sizing and UAV design, grounded in an aeronautical and astronautical engineering degree. I turn that background into expert-level problems that test whether AI models can reason like an engineer.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Benchmarks</span>
+        <h3>AI benchmark and evaluation</h3>
+        <p>Rubric-based assessment of LLM output, hallucination and consistency checks, prompt design, and clear written feedback that a reviewer can audit and defend.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Simulation</span>
+        <h3>Simulation and analysis</h3>
+        <p>Numerical tools written from first principles: a panel method for airfoil aerodynamics, a flight performance model and an orbit propagator. Each one is checked against analytical solutions, with test suites to prove it.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Research</span>
+        <h3>Research and technical writing</h3>
+        <p>Validation studies written up as technical notes, with method, results, limits and references. In AI work, multi-source evidence trails and questions that expose where model research goes wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING PROJECTS -->
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Engineering projects</h2><span class="rule"></span></div>
+    <div class="projects">
+
+      <article class="proj">
+        <a class="proj-fig" href="https://github.com/policebaby6238/airfoil-panel-method" target="_blank" rel="noopener">
+          <img src="assets/airfoil-cp.png" alt="Pressure coefficient distribution on a NACA 2412 airfoil at 4 degrees" loading="lazy">
+        </a>
+        <div class="proj-body">
+          <span class="id">P-01 · Aerodynamics</span>
+          <h3>Airfoil panel method</h3>
+          <p>A 2D Hess-Smith source-vortex panel method for NACA 4-digit airfoils. It computes surface pressure, lift and pitching moment, then checks them against thin airfoil theory.</p>
+          <ul class="facts">
+            <li><b>Zero-lift angle</b>within 0.15 deg of thin airfoil theory</li>
+            <li><b>Lift slope</b>6.90 per rad, within 1% of the thickness-corrected value</li>
+            <li><b>Convergence</b>Cl within 0.2% at 160 panels</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">11 tests</span></div>
+          <div class="links"><a href="https://github.com/policebaby6238/airfoil-panel-method" target="_blank" rel="noopener">Code →</a><a href="https://github.com/policebaby6238/airfoil-panel-method/blob/main/docs/technical-note.md" target="_blank" rel="noopener">Technical note →</a></div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <a class="proj-fig" href="https://github.com/policebaby6238/aircraft-performance-toolkit" target="_blank" rel="noopener">
+          <img src="assets/performance-power.png" alt="Power required and power available curves at three altitudes" loading="lazy">
+        </a>
+        <div class="proj-body">
+          <span class="id">P-02 · Flight performance</span>
+          <h3>Aircraft performance toolkit</h3>
+          <p>Standard atmosphere, drag polar, power curves, maximum speed, climb, ceilings, Breguet range and endurance, and takeoff ground roll for propeller aircraft.</p>
+          <ul class="facts">
+            <li><b>Atmosphere</b>matches ISA tables to 0.01% from 0 to 20 km</li>
+            <li><b>Range</b>Breguet result matches a time-marching fuel burn to 0.1%</li>
+            <li><b>Takeoff</b>RK4 ground roll matches the exact solution to 0.0001%</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">19 tests</span></div>
+          <div class="links"><a href="https://github.com/policebaby6238/aircraft-performance-toolkit" target="_blank" rel="noopener">Code →</a></div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <a class="proj-fig" href="https://github.com/policebaby6238/orbital-mechanics-toolkit" target="_blank" rel="noopener">
+          <img src="assets/orbit-hohmann.png" alt="Hohmann transfer from low Earth orbit to geostationary orbit" loading="lazy">
+        </a>
+        <div class="proj-body">
+          <span class="id">P-03 · Astrodynamics</span>
+          <h3>Orbital mechanics toolkit</h3>
+          <p>Hohmann and bi-elliptic transfers, a Kepler equation solver, and RK4 propagation of the two-body problem.</p>
+          <ul class="facts">
+            <li><b>LEO to GEO</b>3.893 km/s total, matching textbook values</li>
+            <li><b>Propagator</b>measured order of accuracy 4.1 against the Kepler solution</li>
+            <li><b>Conservation</b>energy drift 1.2e-7 over 10 orbits</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">29 tests</span></div>
+          <div class="links"><a href="https://github.com/policebaby6238/orbital-mechanics-toolkit" target="_blank" rel="noopener">Code →</a></div>
+        </div>
+      </article>
+
+      <article class="note">
+        <div>
+          <span class="id">R-01 · Technical note</span>
+          <h3>Validation of a Hess-Smith panel method against thin airfoil theory</h3>
+          <p>Method, results on NACA 0012, 2412 and 4412, convergence study, limits and next steps, with every number reproducible from the repository.</p>
+        </div>
+        <a class="btn" href="https://github.com/policebaby6238/airfoil-panel-method/blob/main/docs/technical-note.md" target="_blank" rel="noopener">Read the note</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head"><span class="sec-num">03</span><h2>AI evaluation work</h2><span class="rule"></span></div>
+    <div class="work">
+
+      <article class="case">
+        <div class="meta"><span class="id">W-01</span>Turing · 2026 to present<br>Engineering Expert</div>
+        <div>
+          <h3>Coding-task validation workflow</h3>
+          <p>An end-to-end process that makes AI-generated programming tasks auditable and reproducible. Every task passes four gates before it is accepted.</p>
+          <div class="pipeline">
+            <div class="step"><span class="k">01</span><div class="t">Refine the problem</div><div class="d">Clarity, precision and alignment with competitive programming standards</div></div>
+            <div class="step"><span class="k">02</span><div class="t">Review solutions</div><div class="d">Brute-force and optimized, plus similarity checks across languages</div></div>
+            <div class="step"><span class="k">03</span><div class="t">Build 30+ tests</div><div class="d">Edge cases, limits and adversarial inputs</div></div>
+            <div class="step"><span class="k">04</span><div class="t">Run in Docker</div><div class="d">Deterministic output, complexity, memory and difficulty documented</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="meta"><span class="id">W-02</span>2026 to present<br>Aerospace SME</div>
+        <div>
+          <h3>Aerospace engineering benchmark tasks</h3>
+          <p>I write expert-level aerospace problems, such as aircraft mission sizing and UAV design, used to measure how well frontier AI models handle real engineering reasoning. Each task carries a worked reference solution and goes through reviewer and QC rounds before release.</p>
+          <div class="chips"><span class="chip">aircraft sizing</span><span class="chip">performance</span><span class="chip">UAV design</span><span class="chip">task authoring</span><span class="chip">QC review</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="meta"><span class="id">W-03</span>Mindrift · 2026<br>Verifiable Browsing Tasks Author</div>
+        <div>
+          <h3>Verifiable browsing tasks</h3>
+          <p>Research questions built to probe AI browsing accuracy. Each one has a multi-source evidence trail so any answer can be checked, and each was tested against several AI models to find where they fail.</p>
+          <div class="chips"><span class="chip">web research</span><span class="chip">source verification</span><span class="chip">cross-model testing</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="meta"><span class="id">W-04</span>GitHub<br>Open repositories</div>
+        <div>
+          <h3>Public evaluation projects</h3>
+          <div class="repo"><a href="https://github.com/policebaby6238/samuel-fache-portfolio" target="_blank" rel="noopener">samuel-fache-portfolio</a><span>AI evaluation portfolio</span></div>
+          <div class="repo"><a href="https://github.com/policebaby6238/samuel-fache-text-situated-alignment-facilitator" target="_blank" rel="noopener">text-situated-alignment-facilitator</a><span>Alignment project</span></div>
+          <div class="repo"><a href="https://github.com/policebaby6238/samuel-fache-ai-analyst-portfolio" target="_blank" rel="noopener">ai-analyst-portfolio</a><span>AI analyst work samples</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Experience</h2><span class="rule"></span></div>
+    <div class="xp">
+      <div class="role">
+        <div class="when">Oct 2026 to Present</div>
+        <div>
+          <h3>Engineering Expert (AI Coding-Task Evaluation)</h3>
+          <div class="org">Turing · Remote · Contract</div>
+          <ul>
+            <li>Review and refine AI-generated programming problem statements for clarity, precision and consistency.</li>
+            <li>Validate brute-force and optimized solutions; run code reviews and solution-similarity checks across several languages.</li>
+            <li>Build 30+ case test suites and execute solutions in Docker to confirm deterministic behavior; document complexity, memory and difficulty.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Sep 2026 to Oct 2026</div>
+        <div>
+          <h3>Verifiable Browsing Tasks Author</h3>
+          <div class="org">Mindrift · Remote · Contract</div>
+          <ul>
+            <li>Designed research questions that test AI browsing accuracy, documented multi-source evidence, and scored responses from multiple models.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Jun 2026 to Sep 2026</div>
+        <div>
+          <h3>Vision and Video Annotator</h3>
+          <div class="org">Turing · Remote · Contract</div>
+          <ul>
+            <li>Validated AI-generated technical problems and algorithmic solutions for correctness, efficiency and formatting, with 30+ edge cases per task.</li>
+            <li>Rated AI-generated and real-world video for visual quality, realism, motion and composition against structured frameworks.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Jan 2026 to Apr 2026</div>
+        <div>
+          <h3>AI Pilot Assistant (AI Training and Response Evaluation)</h3>
+          <div class="org">Mindrift · Remote · Contract</div>
+          <ul>
+            <li>Designed prompts to guide models toward accurate output; ran annotation, labeling and intent checks, and reviewed responses for accuracy, bias and hallucination.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Feb 2022 to Oct 2025</div>
+        <div>
+          <h3>Data Annotator</h3>
+          <div class="org">Universal Human Relevance System (UHRS) · Remote · Part-time</div>
+          <ul>
+            <li>Rated thousands of search results for relevance, usefulness and accuracy; labeled text, image and audio datasets against detailed guidelines.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Mar 2022 to Aug 2025</div>
+        <div>
+          <h3>Data Annotator / Audio Transcriber</h3>
+          <div class="org">Clickworker · Remote · Contract</div>
+          <ul>
+            <li>Annotated and reviewed AI training data across text, image and audio, and checked validated transcriptions against strict word-error-rate targets.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="also">
+        <b>Also</b>
+        AI Data Annotation and Review Specialist, Mercor (2023) ·
+        Transcriptionist and First-Person Video Contributor, micro1 (2025 to 2026) ·
+        Customer Support Specialist, TeKnowledge (2025 to 2026) ·
+        Medical Virtual Assistant, Meltoch Telehealth Academy (2026)
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Skills and tools</h2><span class="rule"></span></div>
+    <div class="skills">
+      <div class="card wide">
+        <span class="tag">Engineering analysis</span>
+        <ul class="cols">
+          <li>Aerodynamics: panel methods, thin airfoil theory</li>
+          <li>Flight performance: drag polars, climb, range, takeoff</li>
+          <li>Astrodynamics: orbital transfers, Kepler's equation</li>
+          <li>Numerical methods: RK4 integration, root finding, convergence studies</li>
+          <li>Verification against analytical and published reference data</li>
+          <li>Technical reports with method, results and limits</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">LLM evaluation</span>
+        <ul>
+          <li>Rubric-based assessment of model output</li>
+          <li>Prompt design and evaluation</li>
+          <li>Hallucination and consistency checks</li>
+          <li>Structured reasoning review, intent checking</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Technical validation</span>
+        <ul>
+          <li>Problem refinement and algorithm validation</li>
+          <li>Test-case and edge-case development</li>
+          <li>Complexity analysis and code review</li>
+          <li>Docker-based execution</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Research</span>
+        <ul>
+          <li>Multi-source web research</li>
+          <li>Source verification and fact-checking</li>
+          <li>Evidence documentation</li>
+          <li>Research question refinement</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Data quality</span>
+        <ul>
+          <li>Text, image, audio and video annotation</li>
+          <li>Search relevance rating</li>
+          <li>Speaker labeling and timestamping</li>
+          <li>Dataset curation and guideline compliance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card tools">
+      <span class="tag">Tools</span>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">pytest</span><span class="chip">Docker</span><span class="chip">Git / GitHub</span><span class="chip">SQL</span>
+        <span class="chip">VS Code</span><span class="chip">Excel</span><span class="chip">Google Sheets</span><span class="chip">Labelbox</span>
+        <span class="chip">Scale AI</span><span class="chip">Jira</span><span class="chip">Notion</span><span class="chip">ChatGPT</span><span class="chip">Claude</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Education and certifications</h2><span class="rule"></span></div>
+    <div class="edu">
+      <div class="card">
+        <span class="tag">Degree</span>
+        <h3>B.Eng., Aeronautical and Astronautical Engineering</h3>
+        <div class="sub">Kwara State University, Malete, Nigeria · 2016 to 2022</div>
+      </div>
+      <div class="card">
+        <span class="tag">Certifications</span>
+        <ul class="certs">
+          <li>HIPAA Basics<small>KnowQo · 2026</small></li>
+          <li>Certified Medical Virtual Assistant<small>Meltoch Telehealth Academy · 2026</small></li>
+          <li>Transcriptionist<small>micro1 · 2025</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <blockquote>
+      "Samuel consistently demonstrates strong analytical thinking and attention to detail. His clear, evidence-based feedback makes him a valuable contributor to AI research and data-quality projects."
+      <cite>Project Lead</cite>
+    </blockquote>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <h2>Let's work together.</h2>
+        <p>Available now for full-time and contract roles in AI evaluation, engineering task design and data quality. Remote, UTC+1.</p>
+      </div>
+      <div class="lines">
+        <a href="mailto:samuelfache55@gmail.com">samuelfache55@gmail.com <span>Email</span></a>
+        <a href="https://linkedin.com/in/samuel-fache-2b62401a0" target="_blank" rel="noopener">samuel-fache <span>LinkedIn</span></a>
+        <a href="https://github.com/policebaby6238" target="_blank" rel="noopener">policebaby6238 <span>GitHub</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Samuel Taiwo Fache</span>
+  <span>Built with HTML and CSS · Hosted on GitHub Pages</span>
+</footer>
+
+</body>
+</html>
